@@ -1,0 +1,31 @@
+<div class="topic-page">
+  <h1>Angular Topic Details</h1>
+  <p>Topic ID: {{ topicId }}</p>
+
+  <a routerLink="/angular/topics/101">Topic 101</a> |
+  <a routerLink="/angular/topics/102">Topic 102</a> |
+  <a routerLink="/angular/topics/103">Topic 103</a>
+
+
+
+  <hr />
+
+<h3>Topic Sections</h3>
+
+<p>Selected Tab: {{ selectedTab }}</p>
+
+<a [routerLink]="[]"
+   [queryParams]="{ tab: 'overview' }">
+  Overview
+</a> |
+
+<a [routerLink]="[]"
+   [queryParams]="{ tab: 'examples' }">
+  Examples
+</a> |
+
+<a [routerLink]="[]"
+   [queryParams]="{ tab: 'questions' }">
+  Questions
+</a>
+</div>

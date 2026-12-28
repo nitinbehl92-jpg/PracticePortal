@@ -1,0 +1,12 @@
+<div class="editor-container">
+  <h2>Topic Editor</h2>
+
+  <textarea
+  [(ngModel)]="topicContent"
+  (ngModelChange)="onContentChange()"
+  placeholder="Write your topic content here..."
+  rows="6">
+</textarea>
+
+  <p>Unsaved changes: {{ hasUnsavedChanges }}</p>
+</div>

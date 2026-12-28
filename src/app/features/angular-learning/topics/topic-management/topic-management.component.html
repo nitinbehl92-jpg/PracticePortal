@@ -1,0 +1,99 @@
+<form [formGroup]="topicForm" (ngSubmit)="submitForm()">
+
+  <div>
+    <label>Topic Name</label>
+    <input type="text" formControlName="topicName">
+    <div *ngIf="topicForm.get('topicName')?.touched">
+
+  <small *ngIf="topicForm.get('topicName')?.hasError('required')">
+    Topic Name is required.
+  </small>
+
+  <small *ngIf="topicForm.get('topicName')?.hasError('minlength')">
+    Minimum 3 characters required.
+  </small>
+
+  <small *ngIf="topicForm.get('topicName')?.hasError('maxlength')">
+    Maximum 30 characters allowed.
+  </small>
+
+  <small *ngIf="topicForm.get('topicName')?.hasError('containsTest')">
+  Topic Name cannot contain the word 'test'.
+</small>
+
+</div>
+  </div>
+
+  <div>
+    <label>Description</label>
+    <textarea formControlName="description"></textarea>
+  </div>
+
+  <div>
+    <label>Category</label>
+    <input type="text" formControlName="category">
+  </div>
+
+  <div>
+    <label>Difficulty</label>
+    <select formControlName="difficulty">
+      <option value="">Select Difficulty</option>
+      <option value="Beginner">Beginner</option>
+      <option value="Intermediate">Intermediate</option>
+      <option value="Advanced">Advanced</option>
+    </select>
+  </div>
+
+  <button type="button" (click)="showFormData()">
+  Show Form Data
+</button>
+
+<div formArrayName="resources">
+  <h3>Learning Resources</h3>
+
+  <div *ngFor="let resource of resources.controls; let i = index">
+
+    <input type="text" [formControlName]="i"
+           placeholder="Enter resource name">
+
+    <button type="button" (click)="removeResource(i)">
+      Remove
+    </button>
+
+  </div>
+
+  <button type="button" (click)="addResource()">
+    Add Resource
+  </button>
+</div>
+
+<button type="submit">Submit Topic</button>
+
+<hr>
+
+<h2>Available Topics</h2>
+
+<div *ngFor="let topic of topics">
+  <h3>{{ topic.topicName }}</h3>
+  <p>{{ topic.description }}</p>
+  <p>Category: {{ topic.category }}</p>
+  <p>Difficulty: {{ topic.difficulty }}</p>
+
+  <p>Resources:</p>
+  <ul>
+    <li *ngFor="let resource of topic.resources">
+      {{ resource }}
+    </li>
+  </ul>
+
+  <button type="button" (click)="deleteTopic(topic.id)">
+  Delete
+</button>
+<button type="button" (click)="editTopic(topic)">
+  Edit
+</button>
+
+  <hr>
+</div>
+
+</form>

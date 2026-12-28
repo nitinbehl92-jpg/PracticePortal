@@ -1,0 +1,142 @@
+<div class="dashboard">
+
+    <div>
+  <input
+    type="text"
+    [formControl]="searchControl"
+    placeholder="Search topics..."
+  />
+</div>
+
+<h3>Shopping Cart</h3>
+
+<p>Price: {{ price() }}</p>
+<p>Quantity: {{ quantity() }}</p>
+<p>Total: {{ total() }}</p>
+
+<button (click)="increaseQuantity()">
+  Add Quantity
+</button>
+
+<div>
+  <h3>Signal Counter: {{ count() }}</h3>
+
+  <button (click)="increment()">Increment</button>
+  <button (click)="reset()">Reset</button>
+</div>
+
+  <div class="welcome-section">
+    <h1>Welcome back, Developer!</h1>
+    <p>Continue your learning journey and sharpen your skills.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Topics Covered</h3>
+      <h2>24</h2>
+      <p>Across all technologies</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Questions Solved</h3>
+      <h2>156</h2>
+      <p>Keep practicing!</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Mock Tests</h3>
+      <h2>8</h2>
+      <p>Completed so far</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Learning Streak</h3>
+      <h2>12 Days</h2>
+      <p>Great consistency!</p>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Continue Learning</h2>
+  </div>
+
+  <div class="learning-grid">
+    <div class="learning-card">
+      <h3>Angular</h3>
+      <p>Components, Services, RxJS and more.</p>
+      <span>12 Topics</span>
+    </div>
+
+    <div class="learning-card">
+      <h3>.NET & C#</h3>
+      <p>Advanced C#, ASP.NET Core and APIs.</p>
+      <span>18 Topics</span>
+    </div>
+
+    <div class="learning-card">
+      <h3>SQL</h3>
+      <p>Queries, joins, indexing and optimization.</p>
+      <span>10 Topics</span>
+    </div>
+  </div>
+
+  <div class="dashboard-section">
+  <h2>Angular Topics</h2>
+
+  <div *ngFor="let topic of topics" class="topic-card">
+    <h3>{{ topic.topicName }}</h3>
+    <p>{{ topic.description }}</p>
+    <span>{{ topic.difficulty }}</span>
+  </div>
+</div>
+
+<div class="dashboard-section">
+  <h2>Posts from API</h2>
+
+  <p *ngIf="isLoading">Loading posts...</p>
+
+<p *ngIf="apiError" class="error-message">
+  {{ apiError }}
+</p>
+<p>Total posts: {{ posts.length }}</p>
+
+<button (click)="createPost()">
+  Create New Post
+</button>
+
+<button (click)="updatePost()">
+  Update Post
+</button>
+
+<button (click)="deletePost()">
+  Delete Post
+</button>
+
+<h3>Paginated Posts</h3>
+
+<div *ngFor="let post of paginatedPosts">
+  <p>{{ post.id }}. {{ post.title }}</p>
+</div>
+<button (click)="previousPage()" [disabled]="currentPage === 1">
+  Previous
+</button>
+
+<span>Page {{ currentPage }}</span>
+
+<button
+  (click)="nextPage()"
+  [disabled]="currentPage === totalPages">
+  Next
+</button>
+
+<p>Posts Observable: {{ (posts$ | async)?.length }}</p>
+ @for (post of (filteredPosts$ | async) ?? []; track post.id)  {
+  <div>
+    <h4>{{ post.title }}</h4>
+    <p>{{ post.body }}</p>
+  </div>
+}
+
+</div>
+
+</div>
