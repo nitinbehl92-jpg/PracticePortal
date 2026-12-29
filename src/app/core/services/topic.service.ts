@@ -3,15 +3,24 @@ import { Topic } from '../../features/angular-learning/models/topic.model';
 import { BehaviorSubject, shareReplay, Observable, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Post } from '../../features/angular-learning/models/post.model';
+import { APP_CONFIG } from '../tokens/app-config.token';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TopicService {
 
+ // instanceId = Math.random();
+
+  private appConfig = inject(APP_CONFIG);
+
   private postsCache$?: Observable<Post[]>;
 
   private http = inject(HttpClient);
+
+  getApiUrl(): string {
+  return this.appConfig.apiUrl;
+}
 
   private topics: Topic[] = [
     {
@@ -86,7 +95,7 @@ updateTopic(updatedTopic: Topic): void {
 getPosts() {
   if (!this.postsCache$) {
     this.postsCache$ = this.http.get<Post[]>(
-      'https://jsonplaceholder.typicode.com/posts'
+      `${this.appConfig.apiUrl}/posts`
     ).pipe(
       shareReplay(1)
     );
@@ -97,7 +106,7 @@ getPosts() {
 
 getPostsPaginated(page: number, pageSize: number) {
   return this.http.get<Post[]>(
-    'https://jsonplaceholder.typicode.com/posts',
+    `${this.appConfig.apiUrl}/posts`,
     {
       params: {
         _page: page,
@@ -113,7 +122,7 @@ private invalidatePostsCache(): void {
 
 addPost(post: Post) {
   return this.http.post<Post>(
-    'https://jsonplaceholder.typicode.com/posts',
+    `${this.appConfig.apiUrl}/posts`,
     post
   ).pipe(
     tap(() => this.invalidatePostsCache())
@@ -122,7 +131,7 @@ addPost(post: Post) {
 
 updatePost(id: number, post: Post) {
   return this.http.put<Post>(
-    `https://jsonplaceholder.typicode.com/posts/${id}`,
+     `${this.appConfig.apiUrl}/posts/${id}`,
     post
   ).pipe(
     tap(() => this.invalidatePostsCache())
@@ -131,7 +140,7 @@ updatePost(id: number, post: Post) {
 
 deletePost(id: number) {
   return this.http.delete(
-    `https://jsonplaceholder.typicode.com/posts/${id}`
+    `${this.appConfig.apiUrl}/posts/${id}`
   ).pipe(
     tap(() => this.invalidatePostsCache())
   );

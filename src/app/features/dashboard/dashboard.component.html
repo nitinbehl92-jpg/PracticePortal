@@ -1,5 +1,57 @@
 <div class="dashboard">
 
+    <h3>Published Posts</h3>
+
+<ul>
+  <li *ngFor="let post of testPosts | filterByStatus:'published'">
+    {{ post.title }}
+  </li>
+</ul>
+
+<h3>Draft Posts</h3>
+
+<ul>
+  <li *ngFor="let post of testPosts | filterByStatus:'draft'">
+    {{ post.title }}
+  </li>
+</ul>
+
+<button (click)="addPublishedPost()">
+  Add Published Post
+</button>
+
+<!-- <ng-template #welcomeTemplate let-name="name">
+  <h3>Welcome, {{ name }}!</h3>
+</ng-template>
+
+<ng-container
+  *ngTemplateOutlet="welcomeTemplate; context: { name: 'Angular Developer' }">
+</ng-container>
+
+<ng-container
+  *ngTemplateOutlet="welcomeTemplate; context: { name: 'Dotnet Developer' }">
+</ng-container>
+
+<button (click)="renderWelcomeTemplate()">
+  Render Template
+</button>
+
+<ng-container #templateContainer></ng-container> -->
+    <!-- <p>API URL: {{ appConfig.apiUrl }}</p>
+<p>Logging Enabled: {{ appConfig.enableLogging }}</p> -->
+
+<app-projected-card>
+  <h3 card-header>Angular Learning Portal</h3>
+
+  <div card-body>
+    <p>This content comes from DashboardComponent!</p>
+    <button>Click Me</button>
+  </div>
+  <ng-template #cardFooter>
+  <button>View Details</button>
+</ng-template>
+</app-projected-card>
+
     <div>
   <input
     type="text"
@@ -7,6 +59,31 @@
     placeholder="Search topics..."
   />
 </div>
+
+<p appHighlight>
+  This paragraph uses our custom highlight directive.
+</p>
+
+<p appHighlight [highlightColor]="'lightblue'">
+  Hover to see light blue.
+</p>
+
+<p appHighlight [highlightColor]="'lightgreen'">
+  Hover to see light green.
+</p>
+<!-- <ng-container #notificationContainer></ng-container>
+
+<button (click)="showNotification('Post created successfully!')">
+  Show Success
+</button>
+
+<button (click)="showNotification('Post deleted successfully!')">
+  Show Delete
+</button>
+
+<button (click)="removeNotification()">
+  Remove Notification
+</button> -->
 
 <h3>Shopping Cart</h3>
 
@@ -138,5 +215,8 @@
 }
 
 </div>
+
+
+
 
 </div>

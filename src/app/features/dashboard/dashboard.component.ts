@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, DestroyRef } from '@angular/core';
+import { Component, inject, OnInit, DestroyRef, ComponentRef } from '@angular/core';
 import { TopicService } from '../../core/services/topic.service';
 import { Topic } from '../angular-learning/models/topic.model';
 import { CommonModule } from '@angular/common';
@@ -8,17 +8,58 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, switchMap, map, of, startWith,
   combineLatest,
   shareReplay } from 'rxjs';
+  import { FilterByStatusPipe } from '../../shared/pipes/filter-by-status.pipe';
 import { ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { signal, computed, effect } from '@angular/core';
+import { APP_CONFIG } from '../../core/tokens/app-config.token';
+import { LoggerService } from '../../core/services/logger.service';
+import { APP_LOGGER } from '../../core/tokens/app-logger.token';
+//import { ViewChild, ViewContainerRef } from '@angular/core';
+//import { TemplateRef, ViewChild, ViewContainerRef} from '@angular/core';
+import { DynamicNotificationComponent } from '../../shared/components/dynamic-notification/dynamic-notification.component';
+import { ProjectedCardComponent } from '../../shared/components/projected-card/projected-card.component';
+import { HighlightDirective } from '../../shared/directives/highlight.directive';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, ProjectedCardComponent,HighlightDirective, FilterByStatusPipe],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
+ // providers: [TopicService]
+  //  providers: [{
+  //   provide: APP_CONFIG,
+  //   useValue: {
+  //     apiUrl: 'https://dashboard-api.example.com',
+  //     enableLogging: false
+  //   }
+  // }]
 })
 export class DashboardComponent  implements OnInit{
+
+  testPosts = [
+  { id: 1, title: 'Angular Basics', status: 'published' },
+  { id: 2, title: 'Advanced DI', status: 'draft' },
+  { id: 3, title: 'RxJS Operators', status: 'published' },
+  { id: 4, title: 'Custom Directives', status: 'draft' }
+];
+
+addPublishedPost() {
+  this.testPosts.push({
+    id: 7,
+    title: 'Angular Architecture',
+    status: 'published'
+  });
+}
+
+//   @ViewChild('welcomeTemplate')
+// welcomeTemplate!: TemplateRef<any>;
+
+// @ViewChild('templateContainer', { read: ViewContainerRef })
+// templateContainer!: ViewContainerRef;
+
+  private logger = inject(LoggerService);
+//private appLogger = inject(APP_LOGGER);
 
   constructor() {
   effect(() => {
@@ -26,6 +67,38 @@ export class DashboardComponent  implements OnInit{
   });
 }
 
+// renderWelcomeTemplate() {
+//   this.templateContainer.clear();
+
+//   this.templateContainer.createEmbeddedView(
+//     this.welcomeTemplate,
+//     { name: 'Rendered from TypeScript' }
+//   );
+// }
+
+// @ViewChild('notificationContainer', {
+//   read: ViewContainerRef
+// })
+// notificationContainer!: ViewContainerRef;
+
+private notificationRef?: ComponentRef<DynamicNotificationComponent>;
+
+// showNotification(message: string) {
+//   this.notificationContainer.clear();
+
+//   this.notificationRef = this.notificationContainer.createComponent(
+//     DynamicNotificationComponent
+//   );
+
+//   this.notificationRef.setInput('message', message);
+// }
+
+// removeNotification() {
+//   this.notificationRef?.destroy();
+//   this.notificationRef = undefined;
+// }
+
+appConfig = inject(APP_CONFIG);
 
   private cdr = inject(ChangeDetectorRef);
   posts: Post[] = [];
@@ -41,6 +114,9 @@ searchControl = new FormControl('', {
   nonNullable: true
 });
 private topicService = inject(TopicService);
+// private rootTopicService = inject(TopicService, {
+//   skipSelf: true
+// });
 private destroyRef = inject(DestroyRef);
 topics: Topic[] = [];
 isLoading = false;
@@ -99,6 +175,17 @@ previousPage() {
 
 
 ngOnInit() {
+
+// console.log('Dashboard instance:', this.topicService.instanceId);
+// console.log('Root instance:', this.rootTopicService.instanceId);
+
+// console.log(
+//   'Same instance:',
+//   this.logger === this.appLogger
+// );
+
+// this.appLogger.log('Testing useExisting');
+
 this.topicService.topics$
   .pipe(takeUntilDestroyed(this.destroyRef))
   .subscribe(topics => {
@@ -116,7 +203,8 @@ this.topicService.getPostsPaginated(3, 20).subscribe(posts => {
 //   next: response => console.log(response),
 //   error: error => console.log('Component received error:', error.status)
 // });
-
+//  console.log('Dashboard config:', this.appConfig.apiUrl);
+// console.log('Service config:', this.topicService.getApiUrl());
 
 // this.topicService.getPosts()
 //   .pipe(takeUntilDestroyed(this.destroyRef))
